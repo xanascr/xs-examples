@@ -1,42 +1,42 @@
 # XanaScript Examples
 
-Exemplos de codigo em XanaScript (.xs).
+Sample code snippets written in XanaScript (.xs).
 
-## Como usar
+## Usage
 
 ```bash
-# Instale o XanaScript primeiro
+# Install XanaScript first
 npm install -g xanascript
 
-# Execute um exemplo
+# Run an example
 xs run hello_world.xs
 xs run server.xs
 xs run orm.xs
 ```
 
-## Exemplos
+## Examples
 
-| Arquivo | Demonstra |
+| File | Demonstrates |
 |---|---|
-| `hello_world.xs` | Sintaxe basica |
-| `variables_and_operations.xs` | Variaveis e operacoes |
-| `function.xs` | Funcoes |
-| `conditional.xs` | SE/SENAO |
-| `loop.xs` | REPETE AI (while) |
+| `hello_world.xs` | Basic syntax |
+| `variables_and_operations.xs` | Variables and operators |
+| `function.xs` | Functions |
+| `conditional.xs` | IF/ELSE |
+| `loop.xs` | While loops |
 | `break_continue.xs` | Break/continue |
-| `array.xs` | Arrays e metodos |
-| `object.xs` | Objetos |
+| `array.xs` | Arrays and methods |
+| `object.xs` | Objects |
 | `json.xs` | JSON |
 | `async.xs` | Async/await |
-| `http.xs` | Cliente HTTP |
-| `server.xs` | Servidor HTTP |
-| `orm.xs` | ORM embutido |
-| `macros.xs` | Macros compile-time |
-| `try_catch.xs` | Erros |
+| `http.xs` | HTTP client |
+| `server.xs` | HTTP server |
+| `orm.xs` | Built-in ORM |
+| `macros.xs` | Compile-time macros |
+| `try_catch.xs` | Error handling |
 | `tarefas.xs` | Task runner |
 | `express.xs` | Middleware-style |
-| `app.xs` | App completo |
+| `app.xs` | Full application |
 
-## Repositorio
+## Repository
 
 https://github.com/xanascr/xs-examples
