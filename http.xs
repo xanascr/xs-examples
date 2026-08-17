@@ -1,7 +1,3 @@
-PARTIU()
+cria data = stalkeia("https://jsonplaceholder.typicode.com/todos/1")
 
-CRIA data = AGORA VAI("https://jsonplaceholder.typicode.com/todos/1")
-
-SOLTA O GRITO(data)
-
-ACABOU()
+grita-ae(data)

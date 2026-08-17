@@ -1,13 +1,9 @@
-PARTIU()
-
-REPETE NA MORAL (CRIA i = 0; i < 10; i = i + 1) {
-  SE LIGA SO (i == 3) {
-    CONTINUA()
+repete-na-moral (cria i = 0; i < 10; i = i + 1) {
+  se-pah (i == 3) {
+    segue-o-baile()
   }
-  SE LIGA SO (i == 7) {
-    VOA()
+  se-pah (i == 7) {
+    mete-o-pe()
   }
-  SOLTA O GRITO(i)
+  grita-ae(i)
 }
-
-ACABOU()

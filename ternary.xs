@@ -1,9 +1,5 @@
-PARTIU()
+cria idade = 18
 
-CRIA idade = 18
+cria status = idade >= 18 ? "maior" : "menor"
 
-CRIA status = idade >= 18 ? "maior" : "menor"
-
-SOLTA O GRITO(status)
-
-ACABOU()
+grita-ae(status)

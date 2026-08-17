@@ -1,29 +1,19 @@
-// ⚡ Express.js para XanaScript
-// Framework web minimalista estilo Express
-//
-// Uso:
-//   IMPORTA "./express.xs" as ROTA
-//   CRIA app = ROTA.cria()
-//   app.get("/", (req, res) => { res.enviar("Oi") })
-//   app.ouvir(3000)
+resolve pathToRegex(caminho) {
+  cria regexStr = "^"
+  cria paramNames = []
+  cria i = 0
 
-// Converte /user/:id/posts/:pid pra regex
-CHAMA ESSE CARA pathToRegex(caminho) {
-  CRIA regexStr = "^"
-  CRIA paramNames = []
-  CRIA i = 0
-
-  REPETE AI (i < TAMANHO(caminho)) {
-    SE LIGA SO (caminho[i] == ":") {
-      CRIA paramName = ""
+  repete-enquanto (i < tamanho(caminho)) {
+    se-pah (caminho[i] == ":") {
+      cria paramName = ""
       i++
-      REPETE AI (i < TAMANHO(caminho) && caminho[i] != "/") {
+      repete-enquanto (i < tamanho(caminho) && caminho[i] != "/") {
         paramName = paramName + caminho[i]
         i++
       }
-      paramNames[TAMANHO(paramNames)] = paramName
+      paramNames[tamanho(paramNames)] = paramName
       regexStr = regexStr + "([^/]+)"
-    } SENAO {
+    } ai {
       regexStr = regexStr + caminho[i]
       i++
     }
@@ -31,81 +21,75 @@ CHAMA ESSE CARA pathToRegex(caminho) {
 
   regexStr = regexStr + "$"
 
-  VOLTA {
+  volta {
     regex: regexStr,
     params: paramNames
   }
 }
 
-// Extrai query string: "?nome=Joao&age=30" -> { nome: "Joao", age: "30" }
-CHAMA ESSE CARA parseQuery(queryStr) {
-  CRIA query = {}
-  SE LIGA SO (queryStr != "" && queryStr != nil) {
-    CRIA parts = DIVIDE_TEXTO(queryStr, "&")
-    REPETE NA MORAL (CRIA i = 0; i < TAMANHO(parts); i++) {
-      CRIA kv = DIVIDE_TEXTO(parts[i], "=")
-      SE LIGA SO (TAMANHO(kv) == 2) {
-        query[kv[0]] = DECODIFICA_URL(kv[1])
+resolve parseQuery(queryStr) {
+  cria query = {}
+  se-pah (queryStr != "" && queryStr != nulo) {
+    cria parts = divide-texto(queryStr, "&")
+    repete-na-moral (cria i = 0; i < tamanho(parts); i++) {
+      cria kv = divide-texto(parts[i], "=")
+      se-pah (tamanho(kv) == 2) {
+        query[kv[0]] = decodifica-url(kv[1])
       }
     }
   }
-  VOLTA query
+  volta query
 }
 
-// Cria uma nova aplicacao Rota
-CHAMA ESSE CARA cria() {
-  CRIA rotas = []
-  CRIA middlewares = []
+resolve cria() {
+  cria rotas = []
+  cria middlewares = []
 
-  // Handler interno: processa requisicao
-  CHAMA ESSE CARA handler(req, res) {
-    // Executa middlewares primeiro
-    CHAMA ESSE CARA runMiddleware(idx) {
-      SE LIGA SO (idx < TAMANHO(middlewares)) {
+  resolve handler(req, res) {
+    resolve runMiddleware(idx) {
+      se-pah (idx < tamanho(middlewares)) {
         middlewares[idx](req, res, () => {
           runMiddleware(idx + 1)
         })
-      } SENAO {
-        CRIA encontrou = FALSO
-        REPETE NA MORAL (CRIA j = 0; j < TAMANHO(rotas); j++) {
-          CRIA rota = rotas[j]
-          SE LIGA SO (rota.metodo == "ALL" || rota.metodo == req.metodo) {
-            SE LIGA SO (req.url ~= rota.regex) {
-              CRIA params = {}
-              SE LIGA SO (TAMANHO(rota.paramNames) > 0) {
-                CRIA matches = ENCONTRA(req.url, rota.regex)
-                REPETE NA MORAL (CRIA k = 1; k < TAMANHO(matches); k++) {
+      } ai {
+        cria encontrou = falso
+        repete-na-moral (cria j = 0; j < tamanho(rotas); j++) {
+          cria rota = rotas[j]
+          se-pah (rota.metodo == "ALL" || rota.metodo == req.metodo) {
+            se-pah (req.path ~= rota.regex) {
+              cria params = {}
+              se-pah (tamanho(rota.paramNames) > 0) {
+                cria matches = encontra(req.path, rota.regex)
+                repete-na-moral (cria k = 1; k < tamanho(matches); k++) {
                   params[rota.paramNames[k - 1]] = matches[k]
                 }
               }
               req.params = params
               rota.handler(req, res)
-              encontrou = VERDADEIRO
-              VOA()
+              encontrou = verdadeiro
+              mete-o-pe()
             }
           }
         }
 
-        SE LIGA SO (!encontrou) {
+        se-pah (!encontrou) {
           res.status(404).json({ erro: "Rota nao encontrada", url: req.url })
         }
       }
     }
 
-    // Parseia query string
-    CRIA queryParts = DIVIDE_TEXTO(req.url, "?")
-    req.query = TAMANHO(queryParts) > 1 ? parseQuery(queryParts[1]) : {}
+    cria queryParts = divide-texto(req.url, "?")
+    req.query = tamanho(queryParts) > 1 ? parseQuery(queryParts[1]) : {}
     req.path = queryParts[0]
 
     runMiddleware(0)
   }
 
-  // Objeto app com metodos de rota
-  CRIA app = {
+  cria app = {
 
     get: (caminho, handlerFn) => {
-      CRIA parsed = pathToRegex(caminho)
-      rotas[TAMANHO(rotas)] = {
+      cria parsed = pathToRegex(caminho)
+      rotas[tamanho(rotas)] = {
         metodo: "GET",
         regex: parsed.regex,
         paramNames: parsed.params,
@@ -114,8 +98,8 @@ CHAMA ESSE CARA cria() {
     },
 
     post: (caminho, handlerFn) => {
-      CRIA parsed = pathToRegex(caminho)
-      rotas[TAMANHO(rotas)] = {
+      cria parsed = pathToRegex(caminho)
+      rotas[tamanho(rotas)] = {
         metodo: "POST",
         regex: parsed.regex,
         paramNames: parsed.params,
@@ -124,8 +108,8 @@ CHAMA ESSE CARA cria() {
     },
 
     put: (caminho, handlerFn) => {
-      CRIA parsed = pathToRegex(caminho)
-      rotas[TAMANHO(rotas)] = {
+      cria parsed = pathToRegex(caminho)
+      rotas[tamanho(rotas)] = {
         metodo: "PUT",
         regex: parsed.regex,
         paramNames: parsed.params,
@@ -134,8 +118,8 @@ CHAMA ESSE CARA cria() {
     },
 
     deletar: (caminho, handlerFn) => {
-      CRIA parsed = pathToRegex(caminho)
-      rotas[TAMANHO(rotas)] = {
+      cria parsed = pathToRegex(caminho)
+      rotas[tamanho(rotas)] = {
         metodo: "DELETE",
         regex: parsed.regex,
         paramNames: parsed.params,
@@ -144,20 +128,20 @@ CHAMA ESSE CARA cria() {
     },
 
     use: (middlewareFn) => {
-      middlewares[TAMANHO(middlewares)] = middlewareFn
+      middlewares[tamanho(middlewares)] = middlewareFn
     },
 
     ouvir: (porta, callback) => {
-      CRIA SERVIDOR(porta, (req, res) => {
+      escuta(porta, (req, res) => {
         handler(req, res)
       })
-      SE LIGA SO (callback) {
+      se-pah (callback) {
         callback()
       }
     }
   }
 
-  VOLTA app
+  volta app
 }
 
-EXPORTA cria
+manda-ai cria

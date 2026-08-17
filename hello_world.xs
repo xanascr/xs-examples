@@ -1,5 +1,1 @@
-PARTIU()
-
-SOLTA O GRITO("EAI PORRA!!!")
-
-ACABOU()
+grita-ae("Hello, World!")

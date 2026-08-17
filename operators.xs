@@ -1,17 +1,13 @@
-PARTIU()
+cria a = 10 + 5
+cria b = 20 - 3
+cria c = 4 * 5
+cria d = 100 / 2
 
-CRIA a = 10 + 5
-CRIA b = 20 - 3
-CRIA c = 4 * 5
-CRIA d = 100 / 2
+grita-ae(a)
+grita-ae(b)
+grita-ae(c)
+grita-ae(d)
 
-SOLTA O GRITO(a)
-SOLTA O GRITO(b)
-SOLTA O GRITO(c)
-SOLTA O GRITO(d)
+cria e = (10 + 2) * 3
 
-CRIA e = (10 + 2) * 3
-
-SOLTA O GRITO(e)
-
-ACABOU()
+grita-ae(e)

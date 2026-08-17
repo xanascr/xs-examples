@@ -1,10 +1,6 @@
-PARTIU()
+cria i = 0
 
-CRIA i = 0
-
-REPETE AI (i < 5) {
-  SOLTA O GRITO(i)
+repete-enquanto (i < 5) {
+  grita-ae(i)
   i = i + 1
 }
-
-ACABOU()

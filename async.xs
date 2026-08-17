@@ -1,13 +1,5 @@
-PARTIU()
-
-SOLTA O GRITO("esperando...")
-
-ESPERA AI(2000)
-
-SOLTA O GRITO("voltou")
-
-CRIA n = SORTEIA(1, 100)
-
-SOLTA O GRITO(n)
-
-ACABOU()
+grita-ae("esperando...")
+aguenta-ai(2000)
+grita-ae("voltou")
+cria n = escolhe(1, 100)
+grita-ae(n)

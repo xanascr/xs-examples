@@ -1,11 +1,7 @@
-PARTIU()
-
-CHAMA ESSE CARA soma(a, b) {
-  VOLTA a + b
+resolve soma(a, b) {
+  volta a + b
 }
 
-CRIA r = soma(2, 3)
+cria r = soma(2, 3)
 
-SOLTA O GRITO(r)
-
-ACABOU()
+grita-ae(r)

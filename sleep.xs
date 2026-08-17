@@ -1,9 +1,5 @@
-PARTIU()
+grita-ae("esperando...")
 
-SOLTA O GRITO("esperando...")
+aguenta-ai(1000)
 
-ESPERA AI(1000)
-
-SOLTA O GRITO("foi")
-
-ACABOU()
+grita-ae("foi")

@@ -1,7 +1,3 @@
-PARTIU()
+cria home = bisbilhota("HOME")
 
-CRIA home = OUVE AQUI("HOME")
-
-SOLTA O GRITO(home)
-
-ACABOU()
+grita-ae(home)

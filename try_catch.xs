@@ -1,14 +1,9 @@
-PARTIU()
+tenta {
 
-TENTA {
+    grita-ae(x)
 
-    SOLTA O GRITO(x)
+} fodeu(err) {
 
-}
-PEGA(err) {
-
-    SOLTA O GRITO("deu erro")
+    grita-ae("deu erro")
 
 }
-
-ACABOU()

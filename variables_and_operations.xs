@@ -1,12 +1,8 @@
-PARTIU()
+cria a = 10
+cria b = 5
 
-CRIA a = 10
-CRIA b = 5
+cria soma = a + b
+cria mult = a * b
 
-CRIA soma = a + b
-CRIA mult = a * b
-
-SOLTA O GRITO(soma)
-SOLTA O GRITO(mult)
-
-ACABOU()
+grita-ae(soma)
+grita-ae(mult)

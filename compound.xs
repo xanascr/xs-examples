@@ -1,17 +1,13 @@
-PARTIU()
-
-CRIA x = 10
+cria x = 10
 
 x += 5
-SOLTA O GRITO(x)
+grita-ae(x)
 
 x *= 2
-SOLTA O GRITO(x)
+grita-ae(x)
 
 x -= 3
-SOLTA O GRITO(x)
+grita-ae(x)
 
 x /= 3
-SOLTA O GRITO(x)
-
-ACABOU()
+grita-ae(x)

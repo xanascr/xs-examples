@@ -1,8 +1,4 @@
-PARTIU()
+cria obj = desembola('{"nome":"joao","idade":20}')
 
-CRIA obj = PARSEIA('{"nome":"joao","idade":20}')
-
-SOLTA O GRITO(obj.nome)
-SOLTA O GRITO(obj.idade)
-
-ACABOU()
+grita-ae(obj.nome)
+grita-ae(obj.idade)

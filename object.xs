@@ -1,15 +1,11 @@
-PARTIU()
-
-CRIA user = {
+cria user = {
     nome: "idris",
     idade: 99,
     cargo: "dev"
 }
 
-SOLTA O GRITO(user.nome)
+grita-ae(user.nome)
 
-SOLTA O GRITO(user.idade)
+grita-ae(user.idade)
 
-SOLTA O GRITO(user.cargo)
-
-ACABOU()
+grita-ae(user.cargo)

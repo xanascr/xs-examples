@@ -1,28 +1,17 @@
-// ⚡ App web com Express-like em XanaScript
-// Uso: xs run examples/app.xs
-// Depois acesse: http://localhost:3333
+traz-ai "./express.xs" as ROTA
 
-PARTIU()
+cria app = ROTA.cria()
 
-// Importa o framework Express-like
-IMPORTA "./express.xs" as ROTA
-
-// Cria aplicacao
-CRIA app = ROTA.cria()
-
-// Middleware global: loga requisicoes
 app.use((req, res, next) => {
-  SOLTA O GRITO("->", req.metodo, req.url)
+  grita-ae("->", req.metodo, req.url)
   next()
 })
 
-// Middleware de autenticacao fake
 app.use((req, res, next) => {
   req.usuario = { nome: "Anonimo", role: "guest" }
   next()
 })
 
-// Rotas
 app.get("/", (req, res) => {
   res.enviar("Bem-vindo ao XanaScript Express! Tente /json, /api, /user/123", "text/html")
 })
@@ -44,7 +33,6 @@ app.get("/api", (req, res) => {
   })
 })
 
-// Rota com parametro :id
 app.get("/user/:id", (req, res) => {
   res.json({
     usuario: {
@@ -56,7 +44,6 @@ app.get("/user/:id", (req, res) => {
   })
 })
 
-// Rota com query string
 app.get("/search", (req, res) => {
   res.json({
     termo: req.query.q || "vazio",
@@ -65,11 +52,8 @@ app.get("/search", (req, res) => {
   })
 })
 
-// Inicia servidor
 app.ouvir(3333, () => {
-  SOLTA O GRITO("")
-  SOLTA O GRITO("  Fire app rodando em http://localhost:3333")
-  SOLTA O GRITO("")
+  grita-ae("")
+  grita-ae("  Fire app rodando em http://localhost:3333")
+  grita-ae("")
 })
-
-ACABOU()

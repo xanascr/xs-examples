@@ -1,9 +1,5 @@
-PARTIU()
-
-CHAMA ESSE CARA soma(a, b) {
-  VOLTA a + b
+resolve soma(a, b) {
+  volta a + b
 }
 
-EXPORTA soma
-
-ACABOU()
+manda-ai soma

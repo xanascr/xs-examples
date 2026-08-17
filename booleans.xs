@@ -1,14 +1,10 @@
-PARTIU()
+cria a = verdadeiro
+cria b = falso
 
-CRIA a = VERDADEIRO
-CRIA b = FALSO
+grita-ae(a && !b)
 
-SOLTA O GRITO(a && !b)
+grita-ae(a || b)
 
-SOLTA O GRITO(a || b)
-
-SE LIGA SO (a && !b) {
-    SOLTA O GRITO("condicao verdadeira")
+se-pah (a && !b) {
+    grita-ae("condicao verdadeira")
 }
-
-ACABOU()

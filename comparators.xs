@@ -1,15 +1,11 @@
-PARTIU()
+cria x = 10
+cria y = 20
 
-CRIA x = 10
-CRIA y = 20
+grita-ae(x == y)
+grita-ae(x != y)
 
-SOLTA O GRITO(x == y)
-SOLTA O GRITO(x != y)
+grita-ae(x < y)
+grita-ae(x <= y)
 
-SOLTA O GRITO(x < y)
-SOLTA O GRITO(x <= y)
-
-SOLTA O GRITO(y > x)
-SOLTA O GRITO(y >= x)
-
-ACABOU()
+grita-ae(y > x)
+grita-ae(y >= x)

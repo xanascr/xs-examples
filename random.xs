@@ -1,7 +1,3 @@
-PARTIU()
+cria n = escolhe(1, 100)
 
-CRIA n = SORTEIA(1, 100)
-
-SOLTA O GRITO(n)
-
-ACABOU()
+grita-ae(n)
