@@ -1,7 +1,7 @@
 cria user = {
-    nome: "idris",
-    idade: 99,
-    cargo: "dev"
+  nome: "idris",
+  idade: 99,
+  cargo: "dev"
 }
 
 grita-ae(user.nome)
